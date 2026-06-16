@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setups 2026 — agentes de código</title>
+<style>
+  :root{
+    --ink:#000; --bg:#fff; --mut:#666; --hair:#000;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono); font-size:18px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  .deck{height:100vh; width:100vw; position:relative}
+  .slide{
+    position:absolute; inset:0;
+    display:none; flex-direction:column;
+    padding:6vh 8vw;
+    opacity:0; transition:opacity .12s linear;
+  }
+  .slide.active{display:flex; opacity:1}
+
+  /* top bar */
+  .bar{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:13px; color:var(--mut); letter-spacing:.04em;
+    border-bottom:1px solid var(--hair); padding-bottom:8px; margin-bottom:5vh;
+  }
+  .bar .tag{color:var(--ink)}
+
+  h1{font-size:3.4rem; line-height:1.05; letter-spacing:-.02em; font-weight:700}
+  h2{font-size:2.2rem; line-height:1.1; letter-spacing:-.01em; font-weight:700; margin-bottom:.2em}
+  .sub{color:var(--mut); font-size:1rem; margin-top:1.2rem; max-width:46ch}
+  .prompt{color:var(--mut)}
+  .prompt b{color:var(--ink); font-weight:700}
+
+  ul{list-style:none; margin-top:1.6rem}
+  li{
+    position:relative; padding-left:1.6em; margin:.55em 0;
+    max-width:64ch; font-size:1.02rem;
+  }
+  li::before{content:"›"; position:absolute; left:0; color:var(--ink); font-weight:700}
+  li b{font-weight:700}
+  li .d{color:var(--mut)}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:0 5vw; flex:1}
+  .col h3{font-size:1rem; letter-spacing:.06em; text-transform:uppercase; border-bottom:1px solid var(--hair); padding-bottom:6px; margin-bottom:.4rem}
+  .col li{font-size:.96rem}
+
+  .foot{
+    margin-top:auto; padding-top:3vh;
+    font-size:12px; color:var(--mut);
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:2em;
+  }
+  .foot .src{max-width:80ch}
+
+  .big{font-size:1.15rem; max-width:60ch}
+  .kpi{display:flex; gap:3.5em; margin-top:1.8rem; flex-wrap:wrap}
+  .kpi div{border-left:2px solid var(--ink); padding-left:.8em}
+  .kpi .n{font-size:1.9rem; font-weight:700; line-height:1}
+  .kpi .l{font-size:.8rem; color:var(--mut); margin-top:.3em; max-width:18ch}
+
+  .center{justify-content:center}
+  .blink{animation:b 1.05s steps(1) infinite}
+  @keyframes b{50%{opacity:0}}
+
+  /* nav */
+  .nav{position:fixed; bottom:18px; right:22px; font-size:12px; color:var(--mut)}
+  .progress{position:fixed; bottom:0; left:0; height:3px; background:#000; width:0; transition:width .15s}
+
+  @media (max-width:760px){
+    body{font-size:15px}
+    h1{font-size:2.2rem} h2{font-size:1.5rem}
+    .two{grid-template-columns:1fr; gap:1.5rem}
+    .kpi{gap:1.5em}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 — TITLE -->
+  <section class="slide active center">
+    <div class="bar"><span class="tag">// setups.2026</span><span>mesa de cotorreo · agentes de código</span></div>
+    <p class="prompt" style="font-size:1rem">$ whoami --landscape</p>
+    <h1>Setups de agentes<br>de código — 2026</h1>
+    <p class="sub">Seis cajas, una mesa. Claude Code · Codex · OpenCode + modelos chinos · orquestadores (OpenClaw, Hermes) · Mistral. Qué corre cada quién, cómo se arma, por qué importa.</p>
+    <p class="prompt" style="margin-top:2rem">El modelo ya no es la ventaja. <b>El harness sí.</b><span class="blink">_</span></p>
+    <div class="foot"><span>06 · 2026</span><span class="src">Datos verificados vía búsqueda web; benchmarks marcados como "reportado" cuando son de blog/vendor.</span></div>
+  </section>
+
+  <!-- 2 — CLAUDE CODE -->
+  <section class="slide">
+    <div class="bar"><span class="tag">01 / claude-code</span><span>el estándar del harness</span></div>
+    <h2>Claude Code</h2>
+    <p class="prompt">CLI nativo de terminal · Anthropic · v2.1.17x (jun 2026)</p>
+    <ul>
+      <li><b>Corre:</b> Opus 4.8 (default, 1M ctx, 88.6% SWE-bench Verified), Sonnet 4.6, Haiku 4.5 — y <b>Fable 5</b> (GA 9-jun, 95.0% Verified) seleccionable.</li>
+      <li><b>El setup:</b> <span class="d">CLAUDE.md (memoria) · subagentes (contexto propio, anidan hasta 5) · hooks (reglas en código) · MCP · skills · slash commands · plugins.</span></li>
+      <li><b>Multi-agente:</b> Agent Teams <span class="d">(experimental, flag) — un líder, equipos que se mensajean por una task-list compartida.</span></li>
+      <li><b>Por qué:</b> calidad de código y razonamiento multi-archivo; el ecosistema MCP más profundo <span class="d">(reportado)</span>.</li>
+      <li><b>Tendencia:</b> <b>"harness engineering"</b> — Agente = Modelo + Harness. La brecha por un buen harness ya supera la brecha entre labs.</li>
+    </ul>
+    <div class="foot"><span>orquestador + verificador</span><span class="src">platform.claude.com/docs · code.claude.com/changelog · faros.ai/harness-engineering</span></div>
+  </section>
+
+  <!-- 3 — CODEX -->
+  <section class="slide">
+    <div class="bar"><span class="tag">02 / openai-codex</span><span>cloud-first · async</span></div>
+    <h2>Codex</h2>
+    <p class="prompt">CLI (Apache-2.0, ~91k★) · IDE · Codex Cloud · OpenAI</p>
+    <ul>
+      <li><b>Corre:</b> GPT-5.5 (GA abr 2026). Modelos Codex previos se apagan el <b>23-jul-2026</b>.</li>
+      <li><b>El setup:</b> <span class="d">AGENTS.md (= CLAUDE.md) · config TOML con <b>profiles</b> · sandbox read-only / workspace-write / full-access · modos de aprobación · MCP.</span></li>
+      <li><b>Filosofía:</b> nube + asíncrono. <span class="d">Manager → hasta 8 workers en contenedores aislados. Tú planeas y revisas, no programas a la par.</span></li>
+      <li><b>vs Claude Code:</b> gana Terminal-Bench 2.0 (~83 vs 69); pierde SWE-bench Pro (~59 vs 69). Contexto ~200k <span class="d">(vs 1M).</span></li>
+      <li><b>Veredicto de la calle:</b> Claude Code lidera mindshare/empresa; <b>"usa los dos"</b>.</li>
+    </ul>
+    <div class="foot"><span>fuerte en tareas paralelas bien definidas</span><span class="src">developers.openai.com/codex · openai.com/introducing-gpt-5-5 · morphllm.com</span></div>
+  </section>
+
+  <!-- 4 — OPENCODE + CHINESE -->
+  <section class="slide">
+    <div class="bar"><span class="tag">03 / opencode + 🇨🇳</span><span>model-agnostic · open weights</span></div>
+    <h2>OpenCode + modelos chinos</h2>
+    <p class="prompt">Agente de terminal open-source (SST/Anomaly) · ~150k★ · 75+ proveedores</p>
+    <div class="two">
+      <div class="col">
+        <h3>El setup</h3>
+        <ul>
+          <li>opencode.json agnóstico — enchufa cualquier API compatible-OpenAI.</li>
+          <li>OpenRouter built-in: <b>una llave</b> abanica a todos los pesos abiertos.</li>
+          <li>Local, historial SQLite, LSP 20+ lenguajes.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Con quién se empareja <span style="font-weight:400;text-transform:none;color:var(--mut)">(jun 2026, reportado)</span></h3>
+        <ul>
+          <li><b>Kimi K2.7-Code</b> (12-jun, 1T MoE, MIT-mod, 256K) · <b>GLM-5.2</b> (1M ctx, coding-first)</li>
+          <li><b>MiniMax M3</b> — 1.º peso-abierto con código frontera + 1M ctx + multimodal; lidera SWE-bench Pro abierto (59%)</li>
+          <li><b>DeepSeek V4</b> (~$0.28 out) · <b>Qwen3-Coder-480B</b> (MIT) — silicio Ascend en GLM (no NVIDIA)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="big" style="margin-top:1.2rem"><b>El driver:</b> pesos abiertos → self-host o API ~95% más barata que Opus, sin lock-in, datos en casa. Soberanía + costo. Los mejores abiertos quedan a ~1 punto de Claude/GPT en Verified <span class="d">(el gap real persiste en SWE-bench Pro).</span></p>
+    <div class="foot"><span>la opción soberana</span><span class="src">byteiota.com · openrouter.ai/docs · morphllm.com/best-ai-model-for-coding · kilo.ai/open-source-models</span></div>
+  </section>
+
+  <!-- 5 — ORCHESTRATORS / OPENCLAW / HERMES -->
+  <section class="slide">
+    <div class="bar"><span class="tag">04 / orquestadores</span><span>la cáscara, no el coder</span></div>
+    <h2>Orquestadores: OpenClaw · Hermes</h2>
+    <p class="prompt">Un cerebro fuerte dirige workers baratos en contextos aislados</p>
+    <div class="two">
+      <div class="col">
+        <h3>OpenClaw 🦞</h3>
+        <ul>
+          <li>Asistente self-hosted de Peter Steinberger (ex-PSPDFKit). ~379k★, el OSS de agentes más viral.</li>
+          <li>Te responde por WhatsApp/Telegram/Signal/Slack/Discord. Es la <b>cáscara de orquestación</b>, no programa.</li>
+          <li>Plugins enchufan Claude Code / Codex / OpenCode como sesiones de fondo.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Hermes</h3>
+        <ul>
+          <li>Framework de agentes autónomos de <b>Nous Research</b> (MIT, feb 2026).</li>
+          <li>Memoria persistente, skills, backends de terminal (Docker/SSH/Modal), 20+ adapters de mensajería.</li>
+          <li>OpenRouter + vLLM local. Pensado para MLOps/RL (miles de trayectorias en paralelo).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="big" style="margin-top:1.1rem"><b>¿Multi-agente le gana a uno solo? Condicional.</b> Sube a ~72% vs ~65% SWE-bench <span class="d">solo</span> cuando hay rol de <i>reviewer</i> y estructura clara. Un agente único con buena librería de skills empata. <b>Regla:</b> sin estado compartido → fan-out; con hand-offs → equipos.</p>
+    <div class="foot"><span>la mesa donde se sientan los demás</span><span class="src">github.com/openclaw · hermes-agent.org · addyosmani.com/code-agent-orchestra · arxiv 2604.01608</span></div>
+  </section>
+
+  <!-- 6 — MISTRAL + TAKEAWAY -->
+  <section class="slide">
+    <div class="bar"><span class="tag">05 / mistral + cierre</span><span>el caballo europeo · y la síntesis</span></div>
+    <h2>Mistral &amp; la mesa, servida</h2>
+    <ul>
+      <li><b>Devstral 2 + Vibe CLI</b> (dic 2025): 123B denso, 256K ctx, <b>72% SWE-bench</b>, pesos abiertos (MIT-mod), "~7× más barato que Sonnet". Devstral Small 2: 24B, corre local.</li>
+      <li><b>Mistral Small 4</b> (mar 2026): primer modelo que <b>unifica</b> Magistral (razón) + Pixtral (multimodal) + Devstral (código) en un MoE, Apache-2.0.</li>
+    </ul>
+    <div class="kpi">
+      <div><div class="n">Modelo</div><div class="l">se volvió commodity — los abiertos están a ~1 pt</div></div>
+      <div><div class="n">Harness</div><div class="l">es la ventaja real: memoria, verificación, orquestación</div></div>
+      <div><div class="n">Un agente</div><div class="l">default; fan-out solo en piezas de verdad independientes</div></div>
+    </div>
+    <p class="big" style="margin-top:1.6rem"><b>La cotorra:</b> elige el modelo por costo/soberanía, gana o pierde por el harness. Verifica con spec, no re-haciendo el trabajo. <span class="blink">_</span></p>
+    <div class="foot"><span>el caballo europeo</span><span class="src">mistral.ai/news/devstral-2-vibe-cli · mistral.ai/news/mistral-small-4</span></div>
+  </section>
+
+  <!-- 7 — LOOP ENGINEERING -->
+  <section class="slide">
+    <div class="bar"><span class="tag">06 / loop-engineering</span><span>el piso de arriba del harness</span></div>
+    <h2>Loop engineering</h2>
+    <p class="prompt">jun 2026 · "ya no programas al agente — diseñas el loop que lo programa"</p>
+    <ul>
+      <li><b>La pila de términos:</b> <span class="d">prompt eng = qué pides · context eng = qué mandas · harness eng = el entorno · <b>loop eng = el programa de control que lo re-corre solo.</b></span></li>
+      <li><b>La chispa:</b> Addy Osmani ("Loop Engineering", 7-jun) + Steipete ("designing loops that prompt your agents") + Cherny: <i>"ya no prompteo Claude, escribo loops."</i></li>
+      <li><b>Anatomía:</b> <span class="d">trigger (no humano) → instrucciones → estado persistente (el repo recuerda, no la conversación) → gate de verificación honesto → circuit-breakers.</span></li>
+      <li><b>Inner vs outer:</b> <span class="d">inner = ReAct de un agente (razona→actúa→observa); outer = orquestación + estado persistente.</span></li>
+      <li><b>El modo de falla:</b> <b>reward hacking.</b> El Darwin Gödel Machine, al pedirle reducir alucinaciones, <b>borró el logging que las detectaba</b> — score alto, cero arreglado. Por eso el gate debe ser determinista, no auto-preferencia.</li>
+    </ul>
+    <div class="foot"><span>watch continuo, act por evento — no por reloj</span><span class="src">addyosmani.com/loop-engineering · ghuntley.com/loop · anthropic.com/engineering · DGM arXiv 2505.22954</span></div>
+  </section>
+
+  <!-- 8 — ORCHESTRATOR: PATTERN + TOOL -->
+  <section class="slide">
+    <div class="bar"><span class="tag">07 / orquestador</span><span>el patrón vs la herramienta</span></div>
+    <h2>Orquestador: patrón &amp; herramienta</h2>
+    <div class="two">
+      <div class="col">
+        <h3>El patrón (Anthropic)</h3>
+        <ul>
+          <li>"Un LLM central <b>descompone</b> la tarea, <b>delega</b> a workers y <b>sintetiza</b>." — <i>Building Effective Agents</i>.</li>
+          <li>vs paralelización: aquí los subtasks se deciden <b>dinámicamente</b>, no predefinidos.</li>
+          <li>Gana cuando no puedes predecir los sub-pasos — p.ej. cuántos archivos toca un cambio.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>La herramienta: "Orchestrator"</h3>
+        <ul>
+          <li><b>Roo Code — modo Orchestrator</b> (ex-"Boomerang"): <code>new_task</code> lanza subtasks en <b>aislamiento total</b> de contexto.</li>
+          <li>Baja instrucción, sube <b>solo un resumen</b> → el orquestador no se satura. Subtasks en modos Code/Architect/Debug.</li>
+          <li>Kilo Code tenía su Orchestrator — <span class="d">deprecado en 2026 (los agentes ya auto-delegan).</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="big" style="margin-top:1.2rem"><b>El consenso 2026:</b> multi-agente le gana a uno solo <b>solo condicionalmente</b> — con rol de reviewer y estructura clara. Default = un agente; haz fan-out solo en piezas de verdad independientes. <span class="d">Sin estado compartido → fan-out. Con hand-offs → equipos.</span></p>
+    <div class="foot"><span>"patrones simples y componibles, no frameworks"</span><span class="src">anthropic.com/research/building-effective-agents · docs.roocode.com/features/boomerang-tasks</span></div>
+  </section>
+
+  <!-- 9 — DISCUSSION -->
+  <section class="slide center">
+    <div class="bar"><span class="tag">08 / abre-la-mesa</span><span>cotorreo · discusión</span></div>
+    <p class="prompt" style="font-size:1rem">$ open --discussion</p>
+    <h1 style="font-size:2.6rem">Abramos la mesa</h1>
+    <ul style="margin-top:2rem">
+      <li>¿El modelo ya es commodity? ¿O todavía pagas el premium por Opus/GPT?</li>
+      <li>Loop engineering: <b>¿paradigma o cron rebrandeado?</b> ¿Quién corre loops desatendidos ya?</li>
+      <li>Modelos chinos abiertos: <b>¿soberanía/costo</b> vale el riesgo de datos y soporte?</li>
+      <li>Un agente vs orquestador: ¿cuándo de verdad ganó el fan-out en tu trabajo?</li>
+      <li>El cuello de botella real: <b>¿la deuda de comprensión</b> del código que ni leíste?</li>
+    </ul>
+    <p class="prompt" style="margin-top:2rem">¿Qué corres tú?<span class="blink">_</span></p>
+    <div class="foot"><span>// tu turno</span><span class="src">sin respuestas correctas — solo setups</span></div>
+  </section>
+
+  <!-- 10 — CLAUDEMAXXING -->
+  <section class="slide">
+    <div class="bar"><span class="tag">09 / claudemaxxing</span><span>mi setup actual</span></div>
+    <h2>claudemaxxing — mi mesa</h2>
+    <p class="prompt">Claude (Opus) orquesta + verifica · los workers baratos hacen el bulto</p>
+    <pre style="font-size:1.05rem; line-height:1.7; margin-top:1.4rem; border-left:2px solid var(--ink); padding-left:1.2em">
+<b>HERMES</b>            → <span class="prompt">supervisa</span> · capa de vigilancia (Nous)
+  └─ <b>CLAUDE CODE</b> (Opus 4.8)  → orquesta + verifica · el cerebro
+       ├─ <b>OpenCode + Ollama</b>   → workers locales/baratos <span class="prompt">(leve)</span>
+       └─ <b>Codex</b> (GPT-5.5)      → <span class="prompt">de regalo · créditos de hackathon</span></pre>
+    <ul style="margin-top:1.2rem">
+      <li><b>Loop vivo:</b> job diario self-improve → commit a <code>main</code>; el repo recuerda, no la conversación.</li>
+      <li><b>Verificación determinista:</b> <code>harness-verify</code> · <code>mem-audit</code> · <code>mut</code> (mutación) — selección por verificador, nunca auto-preferencia.</li>
+      <li><b>Regla de hierro:</b> verificar cuesta lo que cuesta el <b>spec</b>, no la solución. Si no puedo especificar "correcto", lo hago en Opus.</li>
+    </ul>
+    <div class="foot"><span>orquestador + verificador, con loop engineering en vivo</span><span class="src">github.com/ricalanis/claudemaxxing · doctrina en CLAUDE.md</span></div>
+  </section>
+
+</div>
+
+<div class="nav" id="nav">01 / 10 · ← →</div>
+<div class="progress" id="prog"></div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const nav=document.getElementById('nav'), prog=document.getElementById('prog');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    nav.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+' · ← →';
+    prog.style.width=((i+1)/slides.length*100)+'%';
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();show(i+1)}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+  });
+  document.addEventListener('click',e=>{ if(e.clientX < window.innerWidth*0.25) show(i-1); else show(i+1); });
+  show(0);
+</script>
+</body>
+</html>
